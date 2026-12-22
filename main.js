@@ -26,8 +26,8 @@ async function wireDownload() {
   if (!CONFIG.releasesRepo) return;
   const releasesPage = `https://github.com/${CONFIG.releasesRepo}/releases`;
   const buttons = document.querySelectorAll(".js-download");
-  for (const b of buttons) b.href = `${releasesPage}/latest`;
-  for (const n of document.querySelectorAll(".js-release-notes")) n.href = `${releasesPage}/latest`;
+  for (const b of buttons) b.href = releasesPage;
+  for (const n of document.querySelectorAll(".js-release-notes")) n.href = releasesPage;
   try {
     const res = await fetch(`https://api.github.com/repos/${CONFIG.releasesRepo}/releases/latest`, {
       headers: { Accept: "application/vnd.github+json" },
