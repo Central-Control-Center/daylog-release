@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daylog · 일한 날만 세는 macOS 업무 관리 앱</title>
+  <meta name="description" content="아침에 오늘 시작을 누른 날만 근무일로 세요. 못 끝낸 일은 다음 근무일로 넘어가고, 계획 대비 한 일이 일지로 모여요.">
+  <link rel="canonical" href="https://central-control-center.github.io/daylog-release/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/icon-64.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daylog">
+  <meta property="og:title" content="Daylog · 일한 날만 시작하고, 하루는 저절로 기록돼요">
+  <meta property="og:description" content="오늘 시작을 누른 날만 근무일. 못 끝낸 일은 알아서 다음 근무일로, 한 일은 일지로.">
+  <meta property="og:url" content="https://central-control-center.github.io/daylog-release/">
+  <meta property="og:image" content="https://central-control-center.github.io/daylog-release/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daylog · 일한 날만 시작하고, 하루는 저절로 기록돼요">
+  <meta name="twitter:description" content="오늘 시작을 누른 날만 근무일. 못 끝낸 일은 알아서 다음 근무일로, 한 일은 일지로.">
+  <meta name="twitter:image" content="https://central-control-center.github.io/daylog-release/assets/og.png">
+
+  <link rel="preload" href="fonts/pretendard.css" as="style">
+  <link rel="stylesheet" href="fonts/pretendard.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Daylog",
+    "operatingSystem": "macOS 27",
+    "applicationCategory": "BusinessApplication",
+    "softwareVersion": "0.2.0",
+    "description": "오늘 시작을 누른 날만 근무일로 세는 macOS 업무 관리 앱. 못 끝낸 일은 다음 근무일로 넘어가고, 계획 대비 한 일이 일지로 모여요.",
+    "url": "https://central-control-center.github.io/daylog-release/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "맥에서만 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "앱은 macOS용이에요. 휴대폰에서는 같은 계정으로 모바일 웹앱을 열어 오늘 할 일 체크, 빠른 입력, 일지 쓰기를 할 수 있어요."}},
+      {"@type": "Question", "name": "데이터는 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본은 내 Mac 안의 데이터베이스에만 저장돼요. 동기화를 켜면 같은 계정의 기기끼리 맞추기 위해 동기화 서버에도 저장돼요."}},
+      {"@type": "Question", "name": "쉬는 날에는 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "오늘 시작을 누르지 않은 날은 근무일로 세지 않아요. 일지가 생기지 않고, 이월이나 루틴 놓침도 없어요. 남은 일은 다음 근무일에 정책대로 넘어와요."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Daylog 처음으로">
+        <img src="assets/icon-64.png" width="40" height="40" alt="">
+        <span>Daylog</span>
+      </a>
+      <nav class="nav-links" aria-label="페이지 메뉴">
+        <a href="#features">기능</a>
+        <a href="#start">사용 방법</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm js-download" href="#start">Mac용 다운로드</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <h1>일한 날만 시작하고,<br>하루는 저절로 기록돼요</h1>
+        <p class="lead"><span class="only-d">Daylog는 아침에 "오늘 시작"을 누른 날만 근무일로 세는 macOS 업무 관리 앱이에요. 못 끝낸 일은 다음 근무일로 넘어가고, 계획 대비 한 일이 일지로 모여요.</span><span class="only-m">아침에 "오늘 시작"을 누른 날만 근무일로 세는 macOS 업무 관리 앱이에요. 못 끝낸 일은 다음 근무일로 넘어가요.</span></p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg js-download" href="#start">Mac용 다운로드</a>
+          <a class="btn btn-secondary btn-lg js-mobile" href="#faq">모바일 웹앱 열기</a>
+        </div>
+        <p class="meta"><span class="js-release-meta">macOS 27 이상 · 버전 0.2.0</span></p>
+        <p class="os-note" hidden>지금 보고 있는 기기는 Mac이 아니에요. 앱은 Mac에서 받고, 휴대폰에서는 모바일 웹앱을 써요.</p>
+        <figure class="shot shot-hero">
+          <img src="assets/today.webp" width="1260" height="840" alt="Daylog 오늘 할 일 화면. 2/5 완료, 마감 지남·오늘 마감·진행 중·루틴 섹션으로 나뉜 할 일 목록" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-subtle" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">왜 만들었나</p>
+          <h2 id="problem-title"><span class="only-d">노션 DB 두 개로 일을 관리하다 생긴 불편을</span><span class="only-m">노션 DB 두 개로 생긴 불편을</span><br>앱 구조로 풀었어요</h2>
+        </div>
+        <div class="compare only-d-grid">
+          <div class="compare-card">
+            <h3>노션 DB로 할 때</h3>
+            <ul class="checks checks-bad">
+              <li>일하지 않은 날에도 일지가 생겨요</li>
+              <li>못 끝낸 일은 손으로 복제해서 넘겨요</li>
+              <li>태그 하나가 영역과 종류를 같이 맡아요</li>
+            </ul>
+          </div>
+          <div class="compare-card compare-good">
+            <h3>Daylog로 할 때</h3>
+            <ul class="checks checks-good">
+              <li>"오늘 시작"을 누른 날만 일지가 생겨요</li>
+              <li>다음 근무일에 정책대로 이월되고 횟수만 쌓여요</li>
+              <li>영역·종류·프로젝트·기능을 따로 나눠요</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="pairs only-m-block">
+          <li class="pair"><p class="bad"><span class="sr">이전: </span>일하지 않은 날에도 일지가 생겨요</p><p class="good"><span class="sr">Daylog: </span>"오늘 시작"을 누른 날만 일지가 생겨요</p></li>
+          <li class="pair"><p class="bad"><span class="sr">이전: </span>못 끝낸 일은 손으로 복제해요</p><p class="good"><span class="sr">Daylog: </span>다음 근무일에 정책대로 이월돼요</p></li>
+          <li class="pair"><p class="bad"><span class="sr">이전: </span>태그 하나가 영역과 종류를 같이 맡아요</p><p class="good"><span class="sr">Daylog: </span>영역·종류·프로젝트를 따로 나눠요</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">작동 방식</p>
+          <h2 id="how-title">하루는 네 단계로 흘러가요</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="num">1</span><h3>아침에 오늘 시작</h3><p><span class="only-d">후보가 채워진 계획 시트에서 빼거나 더해 오늘 계획을 정해요.</span><span class="only-m">후보가 채워진 계획 시트에서 오늘 계획을 정해요.</span></p></li>
+          <li><span class="num">2</span><h3>일하면서 체크</h3><p><span class="only-d">완료는 체크, 들어온 요청은 접수함에서 받거나 합치거나 거절해요.</span><span class="only-m">완료는 체크, 요청은 접수함에서 처리해요.</span></p></li>
+          <li><span class="num">3</span><h3>하루 마감 정리</h3><p><span class="only-d">못 끝낸 일을 확인하고 업무일지를 마크다운으로 남겨요.</span><span class="only-m">남은 일을 확인하고 업무일지를 남겨요.</span></p></li>
+          <li><span class="num">4</span><h3>다음 날은 이어서</h3><p><span class="only-d">쉬는 날은 건너뛰고, 다음 근무일에 남은 일이 정책대로 넘어와요.</span><span class="only-m">다음 근무일에 남은 일이 정책대로 넘어와요.</span></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-subtle" aria-labelledby="strength-title">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">강점</p>
+          <h2 id="strength-title">매일 쓰는 데 필요한 것만<span class="only-d"> 담았어요</span></h2>
+        </div>
+        <div class="cards">
+          <article class="card"><h3>일한 날만 근무일</h3><p><span class="only-d">시작한 날만 일지가 생기고, 쉬는 날엔 이월도 루틴 놓침도 없어요.</span><span class="only-m">쉬는 날엔 이월도 루틴 놓침도 없어요.</span></p></article>
+          <article class="card"><h3>자동 이월</h3><p><span class="only-d">이월·연장·보류·마감 때 묻기 중 정책대로 처리하고 복제하지 않아요.</span><span class="only-m">정책대로 처리하고 복제하지 않아요.</span></p></article>
+          <article class="card"><h3>접수함</h3><p><span class="only-d">Slack·Notion으로 온 요청을 바로 할 일로 만들지 않고 모아서 처리해요.</span><span class="only-m">요청을 모아서 받기·합치기·거절해요.</span></p></article>
+          <article class="card"><h3>키·브랜치명 복사</h3><p><span class="only-d">WEB-12, web-12-fix-login-crash, 커밋 접두어를 버튼 하나로 복사해요.</span><span class="only-m">WEB-12와 브랜치명을 버튼 하나로.</span></p></article>
+          <article class="card"><h3>GitHub PR 연결</h3><p><span class="only-d">PR·커밋을 붙이면 상태·리뷰·CI가 보이고 단계가 알아서 옮겨져요.</span><span class="only-m">PR 상태에 맞춰 단계가 옮겨져요.</span></p></article>
+          <article class="card"><h3>키보드로 빠르게</h3><p><span class="only-d">어디서든 <kbd>⌃⌥Space</kbd>로 빠른 입력, <kbd>⌘↵</kbd>로 오늘 시작.</span><span class="only-m"><kbd>⌃⌥Space</kbd>로 어디서든 빠른 입력.</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">기능</p>
+          <h2 id="features-title"><span class="only-d">화면으로 보면 이래요</span><span class="only-m">휴대폰에서도 이어서</span></h2>
+        </div>
+        <div class="only-m-block mobile-feature">
+          <p class="lead-m">같은 계정으로 모바일 웹앱을 열면 오늘 할 일 체크, 빠른 입력, 일지 쓰기를 할 수 있어요.</p>
+          <figure class="shot">
+            <img src="assets/mobile-app.webp" width="390" height="416" loading="lazy" alt="모바일 웹앱 화면 두 개. 접수함 카드 목록과 날짜 칩·요약 숫자가 있는 일지">
+          </figure>
+        </div>
+        <div class="feature only-d-grid">
+          <div class="feature-text">
+            <h3>접수함</h3>
+            <p>들어온 요청을 어디로 보낼지 정하고 키보드로 처리해요.</p>
+            <ul class="checks checks-good">
+              <li>영역·프로젝트·기능을 골라 받기</li>
+              <li>기존 항목에 합치거나 사유와 함께 거절</li>
+              <li>출처 링크를 Slack·Notion 아이콘으로 구분</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <img src="assets/inbox.webp" width="782" height="521" loading="lazy" alt="접수함 화면. 왼쪽에 대기 중인 요청 두 개, 오른쪽에 영역·프로젝트·기능을 고르고 받기·합치기·거절하는 패널">
+          </figure>
+        </div>
+        <div class="feature feature-reverse only-d-grid">
+          <div class="feature-text">
+            <h3>일지</h3>
+            <p>계획 대비 한 일과 계획 밖에서 한 일이 날짜별로 모여요.</p>
+            <ul class="checks checks-good">
+              <li>계획 완료·계획 밖·이월을 한눈에</li>
+              <li>업무일지를 마크다운으로</li>
+              <li>모든 상태 변화가 기록돼 지난날도 다시 볼 수 있어요</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <img src="assets/journal.webp" width="782" height="521" loading="lazy" alt="일지 화면. 날짜 목록과 오늘의 계획 완료 2/5, 계획 밖에서 한 일, 업무일지 입력 칸">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-subtle" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">사용 방법</p>
+          <h2 id="start-title"><span class="only-d">설치하고 </span>첫 하루를 시작하기까지</h2>
+        </div>
+        <div class="start">
+          <ol class="start-steps">
+            <li><span class="num">1</span><div><h3>Mac용 앱 받기</h3><p><span class="only-d">다운로드한 Daylog를 응용 프로그램 폴더로 옮겨 열어요.</span><span class="only-m">Daylog를 응용 프로그램 폴더로 옮겨 열어요.</span></p></div></li>
+            <li><span class="num">2</span><div><h3>영역 만들기</h3><p><span class="only-d">처음 열면 세 장짜리 안내가 떠요. web, internal-admin처럼 일을 나눌 영역을 만들어요.</span><span class="only-m">처음 뜨는 안내에서 일을 나눌 영역을 만들어요.</span></p></div></li>
+            <li><span class="num">3</span><div><h3>오늘 시작</h3><p><span class="only-d"><kbd>⌘↵</kbd>로 오늘을 시작하고, 어디서든 <kbd>⌃⌥Space</kbd>로 할 일을 적어요.</span><span class="only-m"><kbd>⌘↵</kbd>로 시작하고 <kbd>⌃⌥Space</kbd>로 할 일을 적어요.</span></p></div></li>
+          </ol>
+          <aside class="needs" aria-labelledby="needs-title">
+            <h3 id="needs-title">필요한 것</h3>
+            <dl>
+              <dt>Mac</dt><dd>macOS 27 이상</dd>
+              <dt>휴대폰 (선택)</dt><dd><span class="only-d">iPhone·Android 브라우저에서 모바일 웹앱. 동기화 계정이 필요해요.</span><span class="only-m">브라우저에서 모바일 웹앱, 동기화 계정 필요</span></dd>
+              <dt class="only-d">GitHub 연결 (선택)</dt><dd class="only-d">fine-grained 토큰. 키체인에 저장돼요.</dd>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap wrap-narrow">
+        <div class="section-title">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">자주 묻는 질문</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>맥에서만 쓸 수 있나요?</summary>
+            <div class="answer"><p><span class="only-d">앱은 macOS용이에요. 휴대폰에서는 같은 계정으로 모바일 웹앱을 열어 오늘 할 일 체크, 빠른 입력, 일지 쓰기를 할 수 있어요.</span><span class="only-m">앱은 macOS용이에요. 휴대폰에서는 모바일 웹앱으로 오늘 할 일과 일지를 볼 수 있어요.</span></p></div>
+          </details>
+          <details>
+            <summary><span class="only-d">처음 열 때 확인되지 않은 개발자라는 경고가 떠요.</span><span class="only-m">확인되지 않은 개발자 경고가 떠요.</span></summary>
+            <div class="answer"><p>Daylog는 앱스토어 대신 직접 배포하고, Apple 공증을 받은 파일만 올려요. 그래도 경고가 뜨면 다운로드한 파일이 손상됐을 수 있으니 다시 받아 주세요. 처음 열 때 "인터넷에서 다운로드한 앱"이라는 확인 창은 한 번 정상적으로 떠요.</p></div>
+          </details>
+          <details>
+            <summary>가격은 얼마인가요?</summary>
+            <!-- TODO(다희): 가격 정책. -->
+            <div class="answer"><p>[가격을 채워요]</p></div>
+          </details>
+          <details>
+            <summary>데이터는 어디에 저장되나요?</summary>
+            <div class="answer"><p>기본은 내 Mac 안의 데이터베이스에만 저장돼요. 동기화를 켜면 같은 계정의 기기끼리 맞추기 위해 동기화 서버에도 저장돼요.</p></div>
+          </details>
+          <details>
+            <summary>쉬는 날에는 어떻게 되나요?</summary>
+            <div class="answer"><p>"오늘 시작"을 누르지 않은 날은 근무일로 세지 않아요. 일지가 생기지 않고, 이월이나 루틴 놓침도 없어요. 남은 일은 다음 근무일에 정책대로 넘어와요.</p></div>
+          </details>
+          <details>
+            <summary>문제는 어디에 알리나요?</summary>
+            <!-- TODO(다희): 피드백 채널. -->
+            <div class="answer"><p>[피드백 채널을 채워요]</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <div class="final-card">
+          <img src="assets/icon-64.png" width="64" height="64" alt="" loading="lazy">
+          <h2>내일 아침,<br class="only-m"> 오늘 시작을 눌러 보세요</h2>
+          <p class="only-d">일한 날만 세고, 남은 일은 알아서 이어지는 하루.</p>
+          <a class="btn btn-primary btn-lg js-download" href="#start">Mac용 다운로드</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Daylog</span>
+      <nav aria-label="바닥글">
+        <a class="js-release-notes" href="#">v0.2.0 릴리스 노트</a>
+        <a href="#faq">피드백 보내기</a>
+        <a href="#faq">개인정보 안내</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
