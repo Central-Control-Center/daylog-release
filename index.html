@@ -77,6 +77,9 @@
     <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
   </svg>
 
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
   <header class="nav">
     <div class="wrap nav-in">
       <a class="brand" href="#top" aria-label="Daylog 처음으로"><img src="assets/icon.svg" width="36" height="36" alt=""><span>Daylog</span></a>
@@ -91,17 +94,19 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap" id="top">
-      <h1><span class="h1-name">Daylog, 맥용 업무 관리 앱</span> 할 일은 오늘 것만,<br>프로젝트는 <span class="hl">한눈에.</span></h1>
-      <p class="lede">흩어진 할 일과 프로젝트를 한곳에서 관리해요. 들어온 요청은 접수함에서 정리하고, 못 끝낸 일은 다음 근무일로 알아서 이어져요.</p>
-      <div class="hero-cta">
+    <section class="hero wrap" id="top" data-loop>
+      <div class="hero-icon rise"><img src="assets/icon.svg" width="92" height="92" alt=""></div>
+      <h1><span class="h1-name rise">Daylog, 맥용 업무 관리 앱</span> <span class="line"><span>할 일은 오늘 것만,</span></span> <span class="line"><span>프로젝트는 <span class="hl">한눈에.</span></span></span></h1>
+      <p class="lede rise d1">흩어진 할 일과 프로젝트를 한곳에서 관리해요. 들어온 요청은 접수함에서 정리하고, 못 끝낸 일은 다음 근무일로 알아서 이어져요.</p>
+      <div class="hero-cta rise d2">
         <a class="btn btn-accent js-download" href="https://github.com/Central-Control-Center/daylog-release/releases">Mac용 다운로드</a>
         <a class="btn btn-ghost" href="#features">기능 살펴보기</a>
       </div>
-      <p class="hero-meta js-release-meta">macOS 27 이상 · 버전 0.2.0 · 무료</p>
+      <p class="hero-meta js-release-meta rise d2">macOS 27 이상 · 버전 0.2.0 · 무료</p>
       <p class="os-note" hidden>지금 보고 있는 기기는 Mac이 아니에요. 앱은 Mac에서 받아 주세요.</p>
 
-      <div class="app" role="group" aria-label="직접 눌러볼 수 있는 Daylog 화면 예시">
+      <div class="app-shell rise d3">
+      <div class="app" id="app" role="group" aria-label="직접 눌러볼 수 있는 Daylog 화면 예시">
         <div class="app-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>직접 눌러보세요</span></div>
         <div class="app-body">
           <div class="side">
@@ -176,6 +181,11 @@
           </div>
         </div>
       </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <ul id="marquee"><li>오늘 계획</li><li>접수함</li><li>자동 이월</li><li>프로젝트 구조</li><li>빠른 입력 ⌃⌥Space</li><li>GitHub PR 연결</li><li>키·브랜치명 복사</li><li>계획 대비 일지</li><li>루틴 연속 기록</li><li>쉬는 날은 건너뛰기</li></ul>
+      </div>
     </section>
 
     <section class="wrap" id="why">
@@ -195,7 +205,7 @@
       <h2>할 일과 프로젝트를<br>관리하기 쉽게 만드는 것들</h2>
       <p class="sub">오늘 할 일을 정하고, 프로젝트 단위로 진행을 보고, 요청을 걸러내는 데 필요한 것만 담았어요.</p>
       <div class="leads">
-        <article class="lead-card deep">
+        <article class="lead-card deep spot">
           <h3>프로젝트 구조가 보여요</h3>
           <p>할 일이 어디에 속하는지, 프로젝트가 얼마나 왔는지 한눈에 보여요.</p>
           <ol class="tree">
@@ -205,7 +215,7 @@
             <li><small>할 일</small>결제 모듈 QA</li>
           </ol>
         </article>
-        <article class="lead-card">
+        <article class="lead-card spot">
           <h3>접수함에서 먼저 결정해요</h3>
           <p>Slack·Notion으로 온 요청을 바로 할 일로 만들지 않아요. 셋 중 하나를 고른 뒤에 목록에 들어와요.</p>
           <ul class="choices">
@@ -234,7 +244,7 @@
         <li><span class="midnight" aria-hidden="true"><i></i><em>자정</em></span><h3>다음 날은 이어서</h3><p>쉬는 날은 건너뛰고, 다음 근무일에 남은 일이 정책대로 넘어와요.</p></li>
       </ol>
 
-      <div class="logo-box" id="logo">
+      <div class="logo-box" id="logo" data-loop>
         <img src="assets/icon.svg" width="240" height="240" alt="Daylog 아이콘. 인디고 바탕에 하얀 아크가 있고, 연보라 알약이 가운데 점선을 지나요" loading="lazy">
         <div>
           <h2>자정을 넘는 아크,<br>할 일도 같이 넘어가요</h2>
@@ -265,7 +275,7 @@
     </section>
 
     <section class="wrap">
-      <div class="final">
+      <div class="final" data-loop>
         <h2>내일 아침, 오늘 할 일부터<br>정해 보세요</h2>
         <a class="btn btn-light js-download" href="https://github.com/Central-Control-Center/daylog-release/releases">Mac용 다운로드</a>
         <p class="js-release-meta">macOS 27 이상 · 버전 0.2.0 · 무료</p>

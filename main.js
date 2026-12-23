@@ -1,4 +1,4 @@
-// Daylog landing: download button, OS hint, app demo.
+// Daylog landing: download button, OS hint, app demo, motion.
 const CONFIG = {
   // Public GitHub repo that hosts release DMGs, as "owner/name". Empty: links in the HTML stay as they are.
   releasesRepo: "Central-Control-Center/daylog-release",
@@ -113,6 +113,7 @@ today.addEventListener("click", (event) => {
   if (!task) return;
   if (event.target.closest(".check")) {
     const done = task.classList.toggle("done");
+    task.classList.toggle("pop", done);
     task.querySelector(".check").setAttribute("aria-pressed", done);
   } else if (event.target.closest(".drop")) {
     task.remove();
@@ -129,7 +130,7 @@ $("editBtn").addEventListener("click", () => {
 
 $("addBtn").addEventListener("click", () => {
   const [key, label] = EXTRA.shift();
-  const task = el("div", "task");
+  const task = el("div", "task new");
   const check = el("button", "check");
   check.type = "button";
   check.setAttribute("aria-label", `${label} 완료`);
@@ -156,3 +157,52 @@ $("pane-inbox").addEventListener("click", (event) => {
   $("bannerCount").textContent = left;
   $("inboxBanner").hidden = left === 0;
 });
+
+// Motion. Decoration only: the page is complete without it.
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reduced) {
+  // Second copy of the strip, so the loop has no gap.
+  const strip = $("marquee");
+  strip.append(...[...strip.children].map((item) => item.cloneNode(true)));
+
+  const reveal = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      reveal.unobserve(target);
+      target.classList.add("in");
+      setTimeout(() => target.classList.remove("reveal", "in"), 2000);
+    }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  for (const node of document.querySelectorAll("section:not(.hero) h2, .sub, .compare, .lead-card, .feats article, .flow, .logo-box, .install li, .faq, .final")) {
+    if (node.parentElement.closest(".logo-box, .final") || node.getBoundingClientRect().top < innerHeight) continue;
+    if (node.matches(".lead-card, .feats article, .install li")) node.style.setProperty("--i", [...node.parentElement.children].indexOf(node) % 3);
+    node.classList.add("reveal");
+    reveal.observe(node);
+  }
+
+  const loops = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) target.classList.toggle("paused", !isIntersecting);
+  });
+  for (const node of document.querySelectorAll("[data-loop]")) loops.observe(node);
+}
+
+if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  for (const card of document.querySelectorAll(".spot")) {
+    card.addEventListener("pointermove", (event) => {
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${event.clientX - box.left}px`);
+      card.style.setProperty("--my", `${event.clientY - box.top}px`);
+    });
+  }
+  // Small tilt, so the demo stays easy to click.
+  const app = $("app");
+  const shell = app.parentElement;
+  shell.addEventListener("pointermove", (event) => {
+    const box = shell.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    app.style.transform = `rotateY(${x * 2}deg) rotateX(${-y * 2}deg)`;
+  });
+  shell.addEventListener("pointerleave", () => { app.style.transform = ""; });
+}
