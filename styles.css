@@ -10,7 +10,7 @@
   --shadow: 0 24px 60px -24px rgba(30, 27, 75, .32);
   --radius: 20px;
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --glow: rgba(129, 140, 248, .42); --glow-far: rgba(165, 180, 252, .4); --spot: rgba(99, 102, 241, .13);
+  --glow: rgba(209, 215, 254, .95); --glow-far: rgba(217, 213, 254, .9); --spot: rgba(99, 102, 241, .13);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -22,7 +22,7 @@
     --control: #8f8cc4;
     --late: #ff9a9e; --good: #6ee7a8;
     --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7);
-    --glow: rgba(99, 102, 241, .34); --glow-far: rgba(79, 70, 229, .36); --spot: rgba(129, 140, 248, .2);
+    --glow: rgba(53, 50, 138, .95); --glow-far: rgba(47, 47, 134, .85); --spot: rgba(129, 140, 248, .2);
   }
 }
 
@@ -70,14 +70,14 @@ kbd { background: var(--surface2); border-radius: 6px; padding: 1px 6px; font: 5
 .btn-light:hover { background: #e0e7ff; }
 .btn-nav { min-height: 44px; padding: 0 16px; font-size: 15px; }
 
-/* Ambient background. The gradients are already soft, so no blur filter is needed. */
-.aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
-.aurora i { position: absolute; border-radius: 50%; }
-.aurora i:nth-child(1) { width: 70vw; height: 70vw; left: -24vw; top: -34vw; background: radial-gradient(closest-side, var(--glow-far), transparent); animation: drift-a 22s ease-in-out infinite alternate; }
-.aurora i:nth-child(2) { width: 58vw; height: 58vw; right: -24vw; top: -4vh; background: radial-gradient(closest-side, var(--glow), transparent); animation: drift-b 26s ease-in-out infinite alternate; }
-.aurora i:nth-child(3) { width: 50vw; height: 50vw; left: 20vw; bottom: -36vw; background: radial-gradient(closest-side, var(--glow-far), transparent); animation: drift-a 30s ease-in-out infinite alternate-reverse; }
-@keyframes drift-a { to { transform: translate(7vw, 5vh) scale(1.12); } }
-@keyframes drift-b { to { transform: translate(-6vw, 7vh) scale(.92); } }
+/* Ambient background. main.js floats each glow along a random, endless path; without it they stay where they are.
+   Text sits on top, so the glow colors themselves keep 4.5:1 with muted text even where glows overlap. */
+.aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; animation: fade 1.6s ease-out backwards; }
+.aurora i { position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; will-change: transform; }
+.aurora i:nth-child(1) { --d: max(70vw, 560px); transform: translate(11vw, 4vh); background: radial-gradient(closest-side, var(--glow-far), transparent); }
+.aurora i:nth-child(2) { --d: max(58vw, 480px); transform: translate(95vw, 42vh); background: radial-gradient(closest-side, var(--glow), transparent); }
+.aurora i:nth-child(3) { --d: max(50vw, 420px); transform: translate(45vw, 105vh); background: radial-gradient(closest-side, var(--glow-far), transparent); }
+@keyframes fade { from { opacity: 0; } }
 .grid-bg {
   position: absolute; inset: 0 0 auto; height: 820px; z-index: -1; pointer-events: none; opacity: .5;
   background: linear-gradient(var(--line) 1px, transparent 1px) 50% 0 / 56px 56px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 50% 0 / 56px 56px;
@@ -218,9 +218,12 @@ h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.16; letter-spacing: -.035
 .marquee li::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pill); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-/* Scroll reveal. main.js adds the class, and only below the first screen, so nothing hides without it. */
-.reveal { opacity: 0; transform: translateY(24px); }
-.reveal.in { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+/* Scroll reveal: position only, never opacity, so a full-page capture or a missed callback still shows every section. */
+.reveal { transform: translateY(64px) scale(.985); }
+/* The last card shifts less, so it never covers the footer. */
+.final.reveal { transform: translateY(16px) scale(.97); }
+.reveal.in, .final.reveal.in { transform: none; transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 110ms); }
+@media print { .reveal { transform: none !important; } }
 .spot { position: relative; overflow: hidden; }
 .spot::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 65%); }
 .spot:hover::before { opacity: 1; }
