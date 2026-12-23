@@ -223,7 +223,7 @@ h3 { font-size: 18px; line-height: 1.4; letter-spacing: -.015em; font-weight: 70
 .final { padding: 72px 28px; border-radius: 28px; background: var(--deep); border: 1px solid var(--deep-line); color: #fff; text-align: center; }
 .final .btn { margin-top: 28px; }
 .final p { margin-top: 14px; font-size: 14px; color: var(--deep-muted); }
-.footer { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding-top: 32px; padding-bottom: calc(40px + env(safe-area-inset-bottom)); font-size: 14px; color: var(--muted); }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding-top: 32px; padding-bottom: 40px; font-size: 14px; color: var(--muted); }
 .footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .footer a:hover { color: var(--ink); }
