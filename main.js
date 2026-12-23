@@ -191,6 +191,13 @@ if (!reduced) {
   const strip = $("marquee");
   strip.append(...[...strip.children].map((item) => item.cloneNode(true)));
 
+  // A viewport as tall as the page (full-page capture) leaves nothing to scroll to, so everything settles at once.
+  const settleIfAllVisible = () => {
+    if (innerHeight < document.documentElement.scrollHeight - 2) return;
+    for (const node of document.querySelectorAll(".reveal")) node.classList.remove("reveal", "in");
+  };
+  addEventListener("resize", settleIfAllVisible);
+
   const reveal = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;

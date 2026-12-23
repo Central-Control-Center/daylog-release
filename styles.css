@@ -218,9 +218,12 @@ h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.16; letter-spacing: -.035
 .marquee li::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pill); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-/* Scroll reveal. main.js adds the class, and only below the first screen, so nothing hides without it. */
-.reveal { opacity: 0; transform: translateY(24px); }
-.reveal.in { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+/* Scroll reveal: position only, never opacity, so a full-page capture or a missed callback still shows every section. */
+.reveal { transform: translateY(64px) scale(.985); }
+/* The last card shifts less, so it never covers the footer. */
+.final.reveal { transform: translateY(16px) scale(.97); }
+.reveal.in, .final.reveal.in { transform: none; transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 110ms); }
+@media print { .reveal { transform: none !important; } }
 .spot { position: relative; overflow: hidden; }
 .spot::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 65%); }
 .spot:hover::before { opacity: 1; }
