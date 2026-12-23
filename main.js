@@ -1,10 +1,7 @@
-// Daylog landing: download button, OS hint.
-// Fill these in before publishing (see landing/README.md).
+// Daylog landing: download button, OS hint, app demo.
 const CONFIG = {
-  // Public GitHub repo that hosts release DMGs, as "owner/name". Empty: buttons scroll to 사용 방법.
+  // Public GitHub repo that hosts release DMGs, as "owner/name". Empty: links in the HTML stay as they are.
   releasesRepo: "Central-Control-Center/daylog-release",
-  // Mobile web app URL. Empty: the button scrolls to the FAQ about phones.
-  mobileURL: "",
 };
 
 const isMac = /Mac/i.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -12,10 +9,6 @@ const isPhone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
 if (!isMac) {
   document.querySelector(".os-note")?.removeAttribute("hidden");
-}
-
-if (CONFIG.mobileURL) {
-  for (const link of document.querySelectorAll(".js-mobile")) link.href = CONFIG.mobileURL;
 }
 
 function formatSize(bytes) {
@@ -39,8 +32,11 @@ async function wireDownload() {
     if (!asset) return;
     if (!isPhone) for (const b of buttons) b.href = asset.browser_download_url;
     const version = (release.tag_name || "").replace(/^v/, "");
-    const meta = document.querySelector(".js-release-meta");
-    if (meta && version) meta.textContent = `macOS 27 이상 · 버전 ${version} · ${formatSize(asset.size)}`;
+    if (version) {
+      for (const meta of document.querySelectorAll(".js-release-meta")) {
+        meta.textContent = `macOS 27 이상 · 버전 ${version} · ${formatSize(asset.size)} · 무료`;
+      }
+    }
     for (const n of document.querySelectorAll(".js-release-notes")) {
       n.href = release.html_url;
       if (version) n.textContent = `v${version} 릴리스 노트`;
@@ -51,3 +47,112 @@ async function wireDownload() {
 }
 
 wireDownload();
+
+// App demo. Sample data only, nothing is saved.
+const LISTS = {
+  all: ["전체", "날짜와 상관없이 열려 있는 일을 모두 보여요", [["WEB-4", "로그인 오류 수정", "2일 지남"], ["WEB-2", "결제 모듈 QA", "오늘"], ["WEB-3", "디자인 리뷰 피드백 반영", "금요일"], ["ADM-7", "권한 화면 정리", "날짜 없음"]]],
+  undated: ["날짜 없음", "언제 할지 아직 정하지 않은 일이에요", [["ADM-7", "권한 화면 정리", "internal-admin"], ["TK-8", "읽을 글 정리", "개인"]]],
+  held: ["보류함", "잠시 멈춰 둔 일이에요", [["WEB-9", "다국어 지원 검토", "답변 대기"]]],
+  routine: ["루틴", "정해진 날마다 다시 생기는 일이에요", [["TK-5", "주간 회고 작성", "매주"], ["TK-2", "주간 계획 세우기", "매주"]]],
+};
+const EXTRA = [["WEB-5", "배너 문구 수정"], ["WEB-6", "PR 리뷰 반영"], ["TK-6", "내일 계획 미리 적기"]];
+
+const $ = (id) => document.getElementById(id);
+const today = $("pane-today");
+const nav = document.querySelectorAll(".side button");
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function showPane(name, list) {
+  if (list) {
+    const [title, sub, rows] = LISTS[list];
+    $("listTitle").textContent = title;
+    $("listSub").textContent = sub;
+    $("listRows").replaceChildren(...rows.map(([key, label, note]) => {
+      const row = el("div", "task");
+      row.append(el("span", "key", key), el("span", "name", label), el("span", "meta", note));
+      return row;
+    }));
+  }
+  for (const pane of document.querySelectorAll(".pane")) pane.classList.toggle("on", pane.id === `pane-${name}`);
+  for (const b of nav) {
+    if (b.dataset.pane === name && b.dataset.list === list) b.setAttribute("aria-current", "true");
+    else b.removeAttribute("aria-current");
+  }
+}
+
+function recount() {
+  const total = today.querySelectorAll(".task").length;
+  const done = today.querySelectorAll(".task.done").length;
+  $("doneNum").textContent = done;
+  $("totalNum").textContent = total;
+  $("sideCount").textContent = total;
+  $("journalDone").textContent = `${done}/${total}`;
+  $("barFill").style.width = `${total ? (done / total) * 100 : 0}%`;
+  for (const group of today.querySelectorAll(".group")) group.hidden = !group.querySelector(".task");
+}
+
+function addDropButton(task) {
+  const drop = el("button", "drop", "오늘에서 빼기");
+  drop.type = "button";
+  drop.setAttribute("aria-label", `${task.querySelector(".name").textContent} 오늘에서 빼기`);
+  task.append(drop);
+}
+
+for (const b of nav) b.addEventListener("click", () => showPane(b.dataset.pane, b.dataset.list));
+$("inboxBanner").addEventListener("click", () => showPane("inbox"));
+today.querySelectorAll(".task").forEach(addDropButton);
+
+today.addEventListener("click", (event) => {
+  const task = event.target.closest(".task");
+  if (!task) return;
+  if (event.target.closest(".check")) {
+    const done = task.classList.toggle("done");
+    task.querySelector(".check").setAttribute("aria-pressed", done);
+  } else if (event.target.closest(".drop")) {
+    task.remove();
+    $("editBtn").focus();
+  } else return;
+  recount();
+});
+
+$("editBtn").addEventListener("click", () => {
+  const editing = today.classList.toggle("editing");
+  $("editBtn").setAttribute("aria-pressed", editing);
+  $("editBtn").textContent = editing ? "수정 마치기" : "계획 수정";
+});
+
+$("addBtn").addEventListener("click", () => {
+  const [key, label] = EXTRA.shift();
+  const task = el("div", "task");
+  const check = el("button", "check");
+  check.type = "button";
+  check.setAttribute("aria-label", `${label} 완료`);
+  check.setAttribute("aria-pressed", "false");
+  task.append(check, el("span", "key", key), el("span", "name", label));
+  addDropButton(task);
+  $("addedGroup").append(task);
+  if (!EXTRA.length) {
+    $("addBtn").disabled = true;
+    $("addBtn").textContent = "예시를 다 담았어요";
+  }
+  recount();
+});
+
+$("pane-inbox").addEventListener("click", (event) => {
+  const choice = event.target.closest("[data-verdict]");
+  if (!choice) return;
+  const verdict = el("p", "verdict", choice.dataset.verdict);
+  verdict.tabIndex = -1;
+  choice.closest(".acts").replaceWith(verdict);
+  verdict.focus();
+  const left = $("pane-inbox").querySelectorAll(".acts").length;
+  $("inboxCount").textContent = left || "";
+  $("bannerCount").textContent = left;
+  $("inboxBanner").hidden = left === 0;
+});
