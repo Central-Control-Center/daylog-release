@@ -161,7 +161,32 @@ $("pane-inbox").addEventListener("click", (event) => {
 // Motion. Decoration only: the page is complete without it.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Background glows. Each one follows its own closed curve: a few sine waves with random phases, new on every visit.
+// Whole waves per lap mean the end meets the start at the same speed, so there is no stop, jump or visible loop.
+// Sampled into transform keyframes, the path runs off the main thread; vw/vh units keep it right after a resize.
+function floatGlows() {
+  const TAU = Math.PI * 2;
+  const STEPS = 180;
+  const wave = (parts, t) => parts.reduce((sum, [size, turns, phase]) => sum + size * Math.sin(TAU * turns * t + phase), 0);
+  const start = Math.random() * TAU;
+  document.querySelectorAll(".aurora i").forEach((glow, i, all) => {
+    // Main phases are spread out, so the glows do not bunch up. The first wave outweighs the rest, so the drift stays even.
+    const lead = start + (TAU * i) / all.length;
+    const path = (phase) => [[34, 1, phase], [8, 2, Math.random() * TAU], [3, 3, Math.random() * TAU]];
+    const x = path(lead);
+    const y = path(lead + Math.PI / 2 + (Math.random() - 0.5));
+    const size = [[0.1, 2, Math.random() * TAU]];
+    const frames = Array.from({ length: STEPS + 1 }, (_, n) => {
+      const t = n / STEPS;
+      return { transform: `translate(${(50 + wave(x, t)).toFixed(3)}vw, ${(50 + wave(y, t)).toFixed(3)}vh) scale(${(1 + wave(size, t)).toFixed(4)})` };
+    });
+    glow.animate(frames, { duration: 76000 + Math.random() * 28000, iterations: Infinity, direction: Math.random() < 0.5 ? "normal" : "reverse" });
+  });
+}
+
 if (!reduced) {
+  floatGlows();
+
   // Second copy of the strip, so the loop has no gap.
   const strip = $("marquee");
   strip.append(...[...strip.children].map((item) => item.cloneNode(true)));
