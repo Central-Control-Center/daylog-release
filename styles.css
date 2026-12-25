@@ -68,11 +68,6 @@ kbd { background: var(--surface2); border-radius: 6px; padding: 1px 6px; font: 5
 .btn-ghost:hover { background: var(--surface2); }
 .btn-light { background: #fff; color: #1e1b4b; }
 .btn-light:hover { background: #e0e7ff; }
-/* Before the first release: the download button is a label, and the button next to it takes over as the main action. */
-.btn.soon, .btn.soon:hover, .btn.soon:active { background: var(--chip); color: var(--chip-ink); box-shadow: none; cursor: default; transform: none; }
-.btn.soon::after { display: none; }
-.final .btn.soon { background: rgba(255, 255, 255, .14); color: #fff; }
-.soon + .btn-ghost, .soon + .btn-ghost:hover { background: linear-gradient(135deg, #5a54ea, #4f46e5 55%, #4338ca); border-color: transparent; color: #fff; box-shadow: 0 12px 28px -12px rgba(79, 70, 229, .7); }
 .btn-nav { min-height: 44px; padding: 0 16px; font-size: 15px; }
 
 /* Ambient background. main.js floats each glow along a random, endless path; without it they stay where they are.

@@ -28,13 +28,9 @@ async function wireDownload() {
     // The file name carries the version, so find the DMG in the latest release.
     const asset = (release.assets || []).find((a) => /\.dmg$/i.test(a.name)) || (release.assets || []).find((a) => /\.zip$/i.test(a.name));
     if (!asset) return;
-    // The page ships with "출시 준비 중" buttons. The first release with a file turns them into download links.
+    // The HTML links to the latest release page. Point the buttons straight at the file.
     for (const b of buttons) {
       b.href = isPhone ? releasesPage : asset.browser_download_url;
-      b.textContent = "Mac용 다운로드";
-      b.classList.remove("soon");
-      b.removeAttribute("role");
-      b.removeAttribute("aria-disabled");
     }
     const version = (release.tag_name || "").replace(/^v/, "");
     if (version) {
@@ -44,7 +40,6 @@ async function wireDownload() {
     }
     for (const n of document.querySelectorAll(".js-release-notes")) {
       n.href = release.html_url;
-      n.hidden = false;
       if (version) n.textContent = `v${version} 릴리스 노트`;
     }
   } catch {
