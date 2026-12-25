@@ -68,6 +68,11 @@ kbd { background: var(--surface2); border-radius: 6px; padding: 1px 6px; font: 5
 .btn-ghost:hover { background: var(--surface2); }
 .btn-light { background: #fff; color: #1e1b4b; }
 .btn-light:hover { background: #e0e7ff; }
+/* Before the first release: the download button is a label, and the button next to it takes over as the main action. */
+.btn.soon, .btn.soon:hover, .btn.soon:active { background: var(--chip); color: var(--chip-ink); box-shadow: none; cursor: default; transform: none; }
+.btn.soon::after { display: none; }
+.final .btn.soon { background: rgba(255, 255, 255, .14); color: #fff; }
+.soon + .btn-ghost, .soon + .btn-ghost:hover { background: linear-gradient(135deg, #5a54ea, #4f46e5 55%, #4338ca); border-color: transparent; color: #fff; box-shadow: 0 12px 28px -12px rgba(79, 70, 229, .7); }
 .btn-nav { min-height: 44px; padding: 0 16px; font-size: 15px; }
 
 /* Ambient background. main.js floats each glow along a random, endless path; without it they stay where they are.
@@ -296,6 +301,7 @@ h3 { font-size: 18px; line-height: 1.4; letter-spacing: -.015em; font-weight: 70
 .faq-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary, .compare td { text-wrap: balance; }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 64px; padding: 12px 0; cursor: pointer; font-weight: 650; font-size: 17px; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 6px 4px 0; border: solid var(--accent-text); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s ease-out; }

@@ -19,8 +19,6 @@ async function wireDownload() {
   if (!CONFIG.releasesRepo) return;
   const releasesPage = `https://github.com/${CONFIG.releasesRepo}/releases`;
   const buttons = document.querySelectorAll(".js-download");
-  for (const b of buttons) b.href = releasesPage;
-  for (const n of document.querySelectorAll(".js-release-notes")) n.href = releasesPage;
   try {
     const res = await fetch(`https://api.github.com/repos/${CONFIG.releasesRepo}/releases/latest`, {
       headers: { Accept: "application/vnd.github+json" },
@@ -30,7 +28,14 @@ async function wireDownload() {
     // The file name carries the version, so find the DMG in the latest release.
     const asset = (release.assets || []).find((a) => /\.dmg$/i.test(a.name)) || (release.assets || []).find((a) => /\.zip$/i.test(a.name));
     if (!asset) return;
-    if (!isPhone) for (const b of buttons) b.href = asset.browser_download_url;
+    // The page ships with "출시 준비 중" buttons. The first release with a file turns them into download links.
+    for (const b of buttons) {
+      b.href = isPhone ? releasesPage : asset.browser_download_url;
+      b.textContent = "Mac용 다운로드";
+      b.classList.remove("soon");
+      b.removeAttribute("role");
+      b.removeAttribute("aria-disabled");
+    }
     const version = (release.tag_name || "").replace(/^v/, "");
     if (version) {
       for (const meta of document.querySelectorAll(".js-release-meta")) {
@@ -39,10 +44,11 @@ async function wireDownload() {
     }
     for (const n of document.querySelectorAll(".js-release-notes")) {
       n.href = release.html_url;
+      n.hidden = false;
       if (version) n.textContent = `v${version} 릴리스 노트`;
     }
   } catch {
-    // Network or rate limit: the releases page link stays.
+    // Network or rate limit: the buttons stay as the HTML has them.
   }
 }
 
